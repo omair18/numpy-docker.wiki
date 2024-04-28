@@ -36,3 +36,5 @@ After signing-up run the following commands on terminal.
 * `curl -s -L https://nvidia.github.io/nvidia-docker/ubuntu18.04/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list`
 * `sudo apt-get update`
 * `sudo apt-get install nvidia-docker2`
+* `sudo nvidia-ctk runtime configure --runtime=docker`
+* `sudo systemctl restart docker`
