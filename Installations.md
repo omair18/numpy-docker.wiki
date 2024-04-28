@@ -32,8 +32,8 @@ After signing-up run the following commands on terminal.
 * `sudo curl -L "https://github.com/docker/compose/releases/download/1.19.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose`
 * `sudo chmod +x /usr/local/bin/docker-compose`
 * ### nvidia-docker.
-* `curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -`
-* `curl -s -L https://nvidia.github.io/nvidia-docker/ubuntu18.04/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list`
+* `export distribution=ubuntu22.04`
+* `curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg && curl -s -L https://nvidia.github.io/libnvidia-container/$distribution/libnvidia-container.list | sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list` 
 * `sudo apt-get update`
 * `sudo apt-get install nvidia-docker2`
 * `sudo nvidia-ctk runtime configure --runtime=docker`
